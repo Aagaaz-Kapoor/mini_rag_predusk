@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini RAG Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Mini RAG Project</h2>
+    <form id="uploadForm">
+      <textarea name="text" rows="6" placeholder="Paste your document..."></textarea>
+      <button type="submit">Upload & Index</button>
+    </form>
+    <div id="queryPanel">
+      <input type="text" name="question" placeholder="Enter your question...">
+      <button id="queryBtn">Ask</button>
+    </div>
+    <div id="answerPanel"></div>
+  </div>
+  <script>
+    document.getElementById('uploadForm').onsubmit = async (e) => {
+      e.preventDefault();
+      let form = new FormData(e.target);
+      let res = await fetch('/upload', { method: 'POST', body: form });
+      let data = await res.json();
+      alert('Upload complete: ' + data.chunks + ' chunks indexed.');
+    };
+    document.getElementById('queryBtn').onclick = async () => {
+      let question = document.querySelector('input[name="question"]').value;
+      let form = new FormData();
+      form.append('question', question);
+      let res = await fetch('/query', { method: 'POST', body: form });
+      let data = await res.json();
+      let html = `<strong>Answer:</strong> ${data.answer}<br><strong>Citations:</strong><ul>`;
+      for (let cite of data.citations) {
+         html += `<li>[${cite.idx}] ${cite.chunk.substring(0,60)}...</li>`;
+      }
+      html += "</ul>";
+      document.getElementById('answerPanel').innerHTML = html;
+    }
+  </script>
+</body>
+</html>

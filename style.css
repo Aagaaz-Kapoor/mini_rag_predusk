@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #fafafa; }
+.container { width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow:0 2px 8px #ccc; }
+h2 { text-align: center; }
+textarea, input[type="text"] { width: 100%; margin: 10px 0; padding: 8px; border-radius: 4px; border: 1px solid #ddd; }
+button { padding: 10px 20px; border: none; background: #333; color: #fff; border-radius: 4px; cursor: pointer;}
+#answerPanel { margin-top: 20px; background: #f4f4f4; padding: 10px; border-radius: 5px; }
+ul { padding-left: 20px;}
